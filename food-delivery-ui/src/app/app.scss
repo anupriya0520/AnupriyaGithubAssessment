@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+.text-muted.mb-0 {
+  font-size: 0.92rem;
+}
+
+.badge {
+  background: var(--color-success-subtle);
+  color: var(--color-success);
+}
+
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.card.shadow-sm.mb-4 {
+  background: linear-gradient(180deg, #ffffff, #fbfcfe);
+}

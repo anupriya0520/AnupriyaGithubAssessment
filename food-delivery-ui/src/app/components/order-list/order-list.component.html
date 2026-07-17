@@ -1,0 +1,42 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title">Orders</h5>
+    <div *ngIf="loading" class="text-center py-4">
+      <div class="spinner-border text-primary" role="status"></div>
+    </div>
+    <div *ngIf="!loading && orders.length === 0" class="text-muted py-4">No orders found.</div>
+    <div *ngIf="!loading && orders.length > 0" class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Food</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of orders">
+            <td>{{ order.customerName }}</td>
+            <td>{{ order.foodItem }}</td>
+            <td>{{ order.quantity }}</td>
+            <td>{{ order.price | currency }}</td>
+            <td>
+              <select class="form-select form-select-sm" [value]="order.status" (change)="updateStatus.emit({ id: order.id, status: $any($event.target).value })">
+                <option *ngFor="let status of statusOptions" [value]="status">{{ status }}</option>
+              </select>
+            </td>
+            <td>{{ order.orderDate | date:'short' }}</td>
+            <td>
+              <button class="btn btn-outline-primary btn-sm me-2" (click)="edit.emit(order)">Edit</button>
+              <button class="btn btn-outline-danger btn-sm" (click)="delete.emit(order.id)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

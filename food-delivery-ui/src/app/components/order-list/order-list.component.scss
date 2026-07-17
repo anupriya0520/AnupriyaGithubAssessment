@@ -1,0 +1,32 @@
+.card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.table thead th:last-child {
+  text-align: right;
+}
+
+.table tbody td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.text-muted.py-4 {
+  text-align: center;
+  font-style: italic;
+  padding: 2.5rem 0;
+}
+
+.spinner-border {
+  width: 2rem;
+  height: 2rem;
+  margin: 1rem 0;
+}
+
+/* Color the status select border by current value for quick scanning */
+select[value="Delivered"] { border-color: var(--color-success); }
+select[value="Cancelled"] { border-color: var(--color-danger); }
+select[value="Preparing"] { border-color: var(--color-warning); }
+select[value="OutForDelivery"] { border-color: #7c3aed; }

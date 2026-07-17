@@ -1,0 +1,60 @@
+﻿<div class="container py-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+      <h2 class="mb-1">Food delivery order management</h2>
+      <p class="text-muted mb-0">Track orders, update delivery status, and review restaurant performance.</p>
+    </div>
+    <div class="text-md-end">
+      <span class="badge bg-primary-subtle text-primary">API ready</span>
+    </div>
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-6">
+          <label class="form-label">Search customer</label>
+          <input class="form-control" placeholder="Search by customer name" [formControl]="searchControl" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Filter by status</label>
+          <select class="form-select" [formControl]="statusControl">
+            <option value="">All statuses</option>
+            <option value="Placed">Placed</option>
+            <option value="Preparing">Preparing</option>
+            <option value="OutForDelivery">Out For Delivery</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <button class="btn btn-outline-secondary w-100" type="button" (click)="loadOrders(); loadSummary()">Refresh</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-dashboard [summary]="summary" [loading]="loading"></app-dashboard>
+
+  <div class="row g-4 mt-1">
+    <div class="col-12 col-lg-4">
+      <app-order-form
+        [selectedOrder]="selectedOrder"
+        [loading]="loading"
+        (save)="onSave($event)"
+        (cancel)="onCancel()"
+      ></app-order-form>
+    </div>
+    <div class="col-12 col-lg-8">
+      <app-order-list
+        [orders]="orders"
+        [loading]="loading"
+        (edit)="onEdit($event)"
+        (delete)="onDelete($event)"
+        (updateStatus)="onUpdateStatus($event)"
+      ></app-order-list>
+    </div>
+  </div>
+
+  <div class="alert alert-danger mt-4" *ngIf="errorMessage">{{ errorMessage }}</div>
+</div>

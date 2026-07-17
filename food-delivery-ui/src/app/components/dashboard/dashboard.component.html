@@ -1,0 +1,15 @@
+<div class="row g-3 mb-4">
+  <div class="col-md-4" *ngFor="let card of statusLabels">
+    <div class="card shadow-sm h-100">
+      <div class="card-body">
+        <div class="text-muted small">{{ card.label }}</div>
+        <div class="display-6 fw-bold" *ngIf="!loading; else spinner">
+          {{ getDisplayValue(card.key) }}
+        </div>
+        <ng-template #spinner>
+          <div class="spinner-border text-primary mt-2" role="status"></div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>
